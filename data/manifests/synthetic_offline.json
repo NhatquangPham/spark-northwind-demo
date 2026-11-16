@@ -1,0 +1,55 @@
+{
+  "mode": "synthetic",
+  "parameters": {
+    "seed": 20261010,
+    "customers": 250,
+    "products": 50,
+    "orders": 5000
+  },
+  "source": "Generator dự án, seed cố định; mô phỏng theo cấu trúc Northwind",
+  "fallback_reason": null,
+  "version": "2cf5715bb9e2975d",
+  "sha256": {
+    "Customers": "81919199853d3fbcea482f077694acc1a56ad6426c06dc9cb104c698c368cf5e",
+    "Products": "537a03ab1daeab7b5b55f023568c42f7a2eccec4e4f65f92aa801586d4484723",
+    "Orders": "92075b76803e0bbfbb2ab8149e98d7f41d00a27bf3242ad827775bec155390f1",
+    "OrderDetails": "61959323f285b8bce93230003ebff44a782c43d07bf11fb159d4311eb4b74293"
+  },
+  "rows": {
+    "Customers": 250,
+    "Products": 50,
+    "Orders": 5000,
+    "OrderDetails": 15176
+  },
+  "schema": {
+    "Customers": [
+      "CustomerID",
+      "CompanyName",
+      "Country"
+    ],
+    "Products": [
+      "ProductID",
+      "ProductName",
+      "CatalogPrice"
+    ],
+    "Orders": [
+      "OrderID",
+      "CustomerID",
+      "OrderDate"
+    ],
+    "OrderDetails": [
+      "OrderID",
+      "ProductID",
+      "UnitPrice",
+      "Quantity",
+      "Discount"
+    ]
+  },
+  "encoding": "utf-8",
+  "delimiter": ",",
+  "date_format": "yyyy-MM-dd",
+  "discount": "fraction [0,1]",
+  "currency": "đơn vị tiền mô phỏng",
+  "date_min": "2022-01-01",
+  "date_max": "2024-12-31"
+}

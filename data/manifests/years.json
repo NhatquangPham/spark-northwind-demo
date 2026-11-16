@@ -1,0 +1,52 @@
+{
+  "mode": "fixture",
+  "parameters": {
+    "fixture": "years"
+  },
+  "source": "Đáp án kiểm thử do dự án tạo",
+  "fallback_reason": null,
+  "version": "225e875c78cb1b7a",
+  "sha256": {
+    "Customers": "fe7e1066472290f8b5f721fa7b83f8db16b7e26875ef3936c09a843a126f641d",
+    "Products": "a423d6cd68dc033c25a0c50a86c510b1e6fd7e69bfbec4ce0f33676fe4ba52c2",
+    "Orders": "c32910e0a4016650b0fe38dd8e869f4dd8ddf9171a54d2f52b6d3d34e73e2a3c",
+    "OrderDetails": "6d0adbde61751642a031e484af6ccc90a7337d7a9b29bbd73fcf48ef3bb28086"
+  },
+  "rows": {
+    "Customers": 2,
+    "Products": 2,
+    "Orders": 3,
+    "OrderDetails": 4
+  },
+  "schema": {
+    "Customers": [
+      "CustomerID",
+      "CompanyName",
+      "Country"
+    ],
+    "Products": [
+      "ProductID",
+      "ProductName",
+      "CatalogPrice"
+    ],
+    "Orders": [
+      "OrderID",
+      "CustomerID",
+      "OrderDate"
+    ],
+    "OrderDetails": [
+      "OrderID",
+      "ProductID",
+      "UnitPrice",
+      "Quantity",
+      "Discount"
+    ]
+  },
+  "encoding": "utf-8",
+  "delimiter": ",",
+  "date_format": "yyyy-MM-dd",
+  "discount": "fraction [0,1]",
+  "currency": "đơn vị tiền mô phỏng",
+  "date_min": "2023-01-10",
+  "date_max": "2024-01-10"
+}

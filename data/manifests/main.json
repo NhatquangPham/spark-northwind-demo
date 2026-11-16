@@ -1,0 +1,52 @@
+{
+  "mode": "northwind",
+  "parameters": {
+    "source_sha256": "3cc62b3fca6d244a47dbde698b809331e4f85988a0685b2b370717d431e94871"
+  },
+  "source": "https://raw.githubusercontent.com/microsoft/sql-server-samples/master/samples/databases/northwind-pubs/instnwnd.sql",
+  "fallback_reason": null,
+  "version": "7a35bd9cee0b13ad",
+  "sha256": {
+    "Customers": "95d0d0a3a611fc76ed1458ca82a9ca78c17b5ea73d53310b5ae0bb4e5660271c",
+    "Products": "eefeb8ce0703fdc6bcde2fa70b6f5556c4716a269004d905b030c80e86a81a3e",
+    "Orders": "1dd1410ee8abce6bb4a8e265108cd1bce15cff62053510157955b9a3ec40b8ab",
+    "OrderDetails": "73371526bf58c3173b7120ff10dd419bd3160c1c36e344965364aae99889e997"
+  },
+  "rows": {
+    "Customers": 91,
+    "Products": 77,
+    "Orders": 830,
+    "OrderDetails": 2155
+  },
+  "schema": {
+    "Customers": [
+      "CustomerID",
+      "CompanyName",
+      "Country"
+    ],
+    "Products": [
+      "ProductID",
+      "ProductName",
+      "CatalogPrice"
+    ],
+    "Orders": [
+      "OrderID",
+      "CustomerID",
+      "OrderDate"
+    ],
+    "OrderDetails": [
+      "OrderID",
+      "ProductID",
+      "UnitPrice",
+      "Quantity",
+      "Discount"
+    ]
+  },
+  "encoding": "utf-8",
+  "delimiter": ",",
+  "date_format": "yyyy-MM-dd",
+  "discount": "fraction [0,1]",
+  "currency": "đơn vị tiền nguồn (không xác định currency)",
+  "date_min": "1996-07-04",
+  "date_max": "1998-05-06"
+}

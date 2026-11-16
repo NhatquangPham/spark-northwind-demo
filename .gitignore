@@ -1,0 +1,28 @@
+# Local dependencies and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Spark and demo outputs
+/runtime/
+/work/
+/evidence/
+/output/
+/data/clean/
+/data/rejected/
+/spark-warehouse/
+/metastore_db/
+/derby.log
+
+# Local settings and credentials
+.env
+.env.*
+/.streamlit/secrets.toml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
