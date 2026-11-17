@@ -1,4 +1,4 @@
-param([string]$PythonCommand = 'py')
+﻿param([string]$PythonCommand = 'py')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
