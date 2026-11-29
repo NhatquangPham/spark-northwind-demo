@@ -87,8 +87,17 @@ html,body,.stApp,.stApp p,.stApp label,.stApp li,.stApp h1,.stApp h2,.stApp h3,.
 [data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"]{--accent:var(--sage);animation-delay:70ms}
 [data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"]{--accent:var(--rose);animation-delay:140ms}
 [data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"]{--accent:var(--mauve);animation-delay:210ms}
+/* Cho phép nhãn và giá trị xuống dòng thay vì bị cắt "…" khi thẻ hẹp. */
 [data-testid="stMetricLabel"] p{font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-[data-testid="stMetricValue"]{font-size:1.9rem;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+[data-testid="stMetricLabel"],[data-testid="stMetricLabel"] *,[data-testid="stMetricValue"],[data-testid="stMetricValue"] *{
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+[data-testid="stMetricValue"]{font-size:clamp(1.3rem,2.1vw,1.9rem);line-height:1.25;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+
+/* Màn hình hẹp: xếp biểu đồ thành một cột để trục và nhãn không bị nén. */
+@media (max-width:1180px){
+  [data-testid="stHorizontalBlock"]:has([data-testid="stPlotlyChart"]){flex-wrap:wrap}
+  [data-testid="stHorizontalBlock"]:has([data-testid="stPlotlyChart"])>[data-testid="stColumn"]{flex:1 1 100%;min-width:100%}
+}
 
 /* Khối nội dung */
 [data-testid="stAlert"]{border-radius:14px;border:1px solid rgba(255,255,255,.06)}
@@ -96,7 +105,8 @@ html,body,.stApp,.stApp p,.stApp label,.stApp li,.stApp h1,.stApp h2,.stApp h3,.
   transition:border-color var(--dur) var(--ease)}
 [data-testid="stExpander"]:hover{border-color:#34535c}
 [data-testid="stDataFrame"]{border:1px solid var(--border);border-radius:14px;overflow:hidden}
-[data-testid="stPlotlyChart"]{border:1px solid var(--border);border-radius:18px;padding:.4rem;
+/* Không đặt padding: Streamlit đo chiều rộng khung rồi truyền cho Plotly, padding làm vùng vẽ hẹp hơn và bị cắt mép phải. */
+[data-testid="stPlotlyChart"]{border:1px solid var(--border);border-radius:18px;padding:0;overflow:hidden;
   background:linear-gradient(180deg,rgba(27,47,55,.55),rgba(21,36,43,.35))}
 [data-testid="stSelectbox"] [data-baseweb="select"]>div,[data-testid="stNumberInputContainer"],
 [data-testid="stDateInput"] [data-baseweb="input"]{border-radius:12px;transition:border-color var(--dur) var(--ease)}
@@ -133,9 +143,10 @@ def style_figure(fig, height=360):
     fig.update_layout(
         height=height, paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
         font=dict(family=FONT_STACK, color=p['muted'], size=13),
-        margin=dict(l=8, r=18, t=12, b=8), showlegend=False, hovermode='closest',
-        hoverlabel=dict(bgcolor=p['surface_2'], bordercolor=p['border'], font=dict(family=FONT_STACK, color=p['text'], size=13)),
-        transition=dict(duration=400, easing='cubic-in-out'))
-    fig.update_xaxes(gridcolor='rgba(157,177,176,.12)', zeroline=False, linecolor=p['border'], tickfont=dict(color=p['muted']))
+        margin=dict(l=16, r=24, t=20, b=32), showlegend=False, hovermode='closest',
+        hoverlabel=dict(bgcolor=p['surface_2'], bordercolor=p['border'], font=dict(family=FONT_STACK, color=p['text'], size=13)))
+    # Không dùng layout.transition: hoạt ảnh Plotly làm biểu đồ trong tab ẩn vẽ kẹt ở chiều rộng mặc định 700px.
+    fig.update_xaxes(gridcolor='rgba(157,177,176,.12)', zeroline=False, linecolor=p['border'], tickfont=dict(color=p['muted']),
+                     automargin=True, ticklabelstandoff=10)
     fig.update_yaxes(gridcolor='rgba(157,177,176,.12)', zeroline=False, linecolor='rgba(0,0,0,0)', tickfont=dict(color=p['muted']))
     return fig

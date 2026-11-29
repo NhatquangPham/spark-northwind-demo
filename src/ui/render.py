@@ -19,7 +19,7 @@ def monthly_figure(monthly):
     fig.update_traces(line=dict(color=PALETTE['amber'],width=3,shape='spline',smoothing=.7),fill='tozeroy',
         fillcolor='rgba(217,164,91,.14)',marker=dict(size=8,color=PALETTE['amber'],line=dict(color=PALETTE['bg'],width=2)),
         hovertemplate='<b>%{x|%m/%Y}</b><br>Doanh thu: %{y:,.2f}<extra></extra>')
-    fig.update_xaxes(tickformat='%m/%Y',title=None)
+    fig.update_xaxes(tickformat='%m/%Y',title=None,nticks=5)
     fig.update_yaxes(title=None,tickformat=',.0f',rangemode='tozero',automargin=True)
     return style_figure(fig)
 
@@ -29,10 +29,12 @@ def top_figure(top):
         color_continuous_scale=[PALETTE['sage'],PALETTE['amber']],labels={'Revenue':'Doanh thu','ProductName':'Sản phẩm'})
     fig.update_traces(texttemplate='%{x:,.0f}',textposition='outside',cliponaxis=False,textfont=dict(color=PALETTE['text'],size=12),
         marker=dict(cornerradius=6),hovertemplate='<b>%{y}</b><br>Doanh thu: %{x:,.2f}<extra></extra>')
-    fig.update_layout(coloraxis_showscale=False,yaxis=dict(categoryorder='total ascending'),bargap=.35,margin=dict(r=64))
-    fig.update_xaxes(title=None,showgrid=True,tickformat=',.0f')
+    fig.update_layout(coloraxis_showscale=False,yaxis=dict(categoryorder='total ascending'),bargap=.35)
+    fig.update_xaxes(title=None,showgrid=True,tickformat='~s',nticks=4)
     fig.update_yaxes(title=None,showgrid=False,automargin=True)
-    return style_figure(fig,height=max(300,52*len(top)+60))
+    style_figure(fig,height=max(300,52*len(top)+60))
+    # Đặt lề phải sau style_figure để nhãn giá trị ngoài đầu thanh dài nhất không bị cắt.
+    return fig.update_layout(margin=dict(l=16,r=76,t=20,b=32))
 
 def render_report(result,currency):
     report=result['report']; meta=result['metadata']; kpi=report['kpi'][0]
