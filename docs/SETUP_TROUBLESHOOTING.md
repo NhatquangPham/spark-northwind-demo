@@ -15,6 +15,10 @@ $env:JAVA_HOME = 'C:\duong-dan\jdk-17'
 $env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH
 ```
 
+## Lỗi cú pháp hoặc chữ vỡ khi chạy tệp .ps1
+
+Windows PowerShell 5.1 đọc tệp `.ps1` không có BOM theo bảng mã ANSI, nên thông báo tiếng Việt có thể vỡ chữ hoặc gây lỗi cú pháp. Các tệp `scripts/*.ps1` trong repo được lưu UTF-8 có BOM để tránh lỗi này. Nếu sửa tệp `.ps1`, hãy giữ định dạng UTF-8 with BOM.
+
 ## PowerShell chặn tệp .ps1
 
 Tại thư mục chứa `app.py`, có thể thực hiện các bước cài đặt và khởi động trực tiếp:

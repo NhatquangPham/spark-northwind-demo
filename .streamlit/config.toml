@@ -4,8 +4,16 @@ headless = true
 fileWatcherType = "none"
 [browser]
 gatherUsageStats = false
+[client]
+toolbarMode = "minimal"
 [theme]
-primaryColor = "#007f78"
-backgroundColor = "#f7fafb"
-secondaryBackgroundColor = "#eaf2f3"
-textColor = "#172e3d"
+base = "dark"
+primaryColor = "#D9A45B"
+backgroundColor = "#0E181D"
+secondaryBackgroundColor = "#15242B"
+textColor = "#E8EEEB"
+linkColor = "#E3B877"
+codeBackgroundColor = "#0A1216"
+borderColor = "#274149"
+baseRadius = "0.75rem"
+showWidgetBorder = true

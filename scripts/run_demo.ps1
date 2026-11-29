@@ -1,4 +1,4 @@
-param([switch]$Verify)
+﻿param([switch]$Verify)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot

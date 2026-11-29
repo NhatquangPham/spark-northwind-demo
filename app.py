@@ -10,12 +10,12 @@ from src.spark_pipeline.spark_export import csv_bytes,export_parquet,write_json
 from src.spark_pipeline.spark_rdd_demo import rdd_demo
 from src.spark_pipeline import spark_analytics_df,spark_analytics_sql,spark_sales
 from src.ui.render import render_report
+from src.ui.theme import apply_theme,hero
 
-st.set_page_config(page_title='Northwind · Phân tích bằng Spark',page_icon='📊',layout='wide')
-st.markdown('''<style>.block-container{padding-top:2rem}h1,h2,h3{color:#174b5a}
-div[data-testid="stMetric"]{background:#eaf2f3;padding:18px;border-radius:10px}</style>''',unsafe_allow_html=True)
-st.title('Northwind · Phân tích bán hàng bằng Apache Spark')
-st.caption('Demo học phần Cơ sở dữ liệu · PySpark xử lý, Streamlit trình bày · chạy local trên một máy')
+st.set_page_config(page_title='Northwind · Phân tích bằng Spark',page_icon=':material/insights:',layout='wide')
+apply_theme()
+hero('Apache Spark · Northwind','Phân tích bán hàng bằng Apache Spark',
+     'Demo học phần Cơ sở dữ liệu. PySpark xử lý và kiểm tra dữ liệu, Streamlit trình bày kết quả, chạy local trên một máy.')
 
 @st.cache_resource
 def get_spark(): return create_spark('Northwind Streamlit demo')
@@ -56,7 +56,7 @@ with st.sidebar.form('filters'):
     st.caption(f'Khoảng dữ liệu: {begin} → {end}. Có thể chọn ngoài khoảng để kiểm tra kết quả rỗng.')
     top=st.number_input('Top N sản phẩm',1,50,10,key='top_n')
     engine=st.selectbox('Cách phân tích',['DataFrame API','Spark SQL'],key='engine')
-    analyze=st.form_submit_button('Phân tích',use_container_width=True)
+    analyze=st.form_submit_button('Phân tích',type='primary',use_container_width=True)
     compare=st.form_submit_button('Đối chiếu hai cách',use_container_width=True)
 st.sidebar.caption('Thay lựa chọn rồi bấm nút. Kết quả luôn ghi bộ lọc đã áp dụng; mỗi submit thực hiện Spark actions.')
 if analyze or compare:
